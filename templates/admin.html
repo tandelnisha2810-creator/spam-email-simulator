@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<div class="bg-black text-white p-4 flex justify-between">
+    <h1 class="text-xl font-bold">Admin Dashboard</h1>
+    <a href="/logout" class="text-red-400">Logout</a>
+</div>
+
+<div class="p-6">
+
+    <!-- Stats -->
+    <div class="grid grid-cols-3 gap-4 mb-6">
+
+        <div class="bg-white p-4 rounded shadow text-center">
+            <h2 class="text-lg font-semibold">Total Emails</h2>
+            <p class="text-2xl font-bold">{{ total }}</p>
+        </div>
+
+        <div class="bg-red-100 p-4 rounded shadow text-center">
+            <h2 class="text-lg font-semibold">Spam</h2>
+            <p class="text-2xl font-bold text-red-600">{{ spam }}</p>
+        </div>
+
+        <div class="bg-green-100 p-4 rounded shadow text-center">
+            <h2 class="text-lg font-semibold">Not Spam</h2>
+            <p class="text-2xl font-bold text-green-600">{{ ham }}</p>
+        </div>
+
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white p-4 rounded shadow overflow-x-auto">
+        <table class="w-full table-auto border">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="p-2">ID</th>
+                    <th class="p-2">Email</th>
+                    <th class="p-2">Prediction</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in data %}
+                <tr class="border-t">
+                    <td class="p-2">{{ row[0] }}</td>
+                    <td class="p-2">{{ row[1][:50] }}...</td>
+                    <td class="p-2 font-bold">
+                        {{ row[2] }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

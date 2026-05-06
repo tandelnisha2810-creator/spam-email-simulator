@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spam Email Detector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-blue-100 to-purple-200 min-h-screen">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow-lg p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-blue-600">📧 Spam Detector</h1>
+
+    <div class="space-x-4">
+        <a href="/home" class="text-gray-700 hover:text-blue-500 font-medium">Home</a>
+        <a href="/logout" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">Logout</a>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="flex justify-center items-center mt-10 px-4">
+
+    <div class="bg-white shadow-2xl rounded-2xl p-8 w-full max-w-2xl">
+
+        <!-- TITLE -->
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-4">
+            🔍 Check Email / Website
+        </h2>
+
+        <p class="text-center text-gray-500 mb-6">
+            Detect spam using email text OR website URL
+        </p>
+
+        <form method="POST">
+
+            <!-- EMAIL INPUT -->
+            <textarea 
+                name="email_text" 
+                rows="5"
+                placeholder="Paste email text here..."
+                class="w-full border rounded-lg p-4 mb-4 focus:ring-2 focus:ring-green-400 outline-none"></textarea>
+
+            <!-- EMAIL BUTTON -->
+            <button 
+                type="submit"
+                name="action"
+                value="email"
+                class="w-full bg-green-500 text-white py-3 rounded-lg mb-6 font-semibold hover:bg-green-600 transition">
+                📧 Check Email Spam
+            </button>
+
+            <!-- URL INPUT -->
+            <input 
+                type="text" 
+                name="url" 
+                placeholder="Enter Website URL (e.g. https://example.com)"
+                class="w-full border rounded-lg p-3 mb-4 focus:ring-2 focus:ring-blue-400 outline-none"/>
+
+            <!-- URL BUTTON -->
+            <button 
+                type="submit"
+                name="action"
+                value="url"
+                class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition">
+                🌐 Check URL Spam
+            </button>
+
+        </form>
+
+        <!-- EMAIL RESULT -->
+        {% if result %}
+        <div class="mt-6 text-center">
+            <div class="{% if 'SPAM' in result %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %} px-4 py-3 rounded-lg font-bold shadow">
+                📧 Email Result: {{ result }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- URL RESULT -->
+        {% if url_result %}
+        <div class="mt-4 text-center">
+            <div class="{% if 'SPAM' in url_result %}bg-red-100 text-red-700{% else %}bg-green-100 text-green-700{% endif %} px-4 py-3 rounded-lg font-bold shadow">
+                🌐 URL Result: {{ url_result }}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center mt-10 text-gray-600">
+    <p>Spam Detection System 🚀</p>
+</footer>
+
+</body>
+</html>

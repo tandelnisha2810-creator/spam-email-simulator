@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gmail Spam Check</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            color: black;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .spam {
+            color: red;
+            font-weight: bold;
+        }
+
+        .ham {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📧 Gmail Spam Detection</h1>
+
+<table>
+    <tr>
+        <th>Email Preview</th>
+        <th>Result</th>
+    </tr>
+
+    {% for email in emails %}
+    <tr>
+        <td>{{ email.text }}</td>
+        <td class="{{ 'spam' if 'SPAM' in email.result else 'ham' }}">
+            {{ email.result }}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
